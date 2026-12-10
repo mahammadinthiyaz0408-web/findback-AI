@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+server/data
+server/uploads
+.git
+.env
+.env.*
+.vscode
+*.local

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Production build & caches
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment files & local secrets
+.env
+.env.*
+!.env.example
+*.local
+.local-secret
+**/.local-secret
+*.key
+*.pem
+
+# SQLite databases & WAL/SHM journal files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+server/data/
+
+# Uploaded user images & runtime storage
+server/uploads/
+
+# Editor / OS clutter
+*.log
+.DS_Store
+Thumbs.db

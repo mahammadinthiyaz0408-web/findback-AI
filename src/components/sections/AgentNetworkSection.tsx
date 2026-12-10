@@ -246,6 +246,8 @@ export function AgentNetworkSection() {
                   <button
                     key={agent.id}
                     type="button"
+                    aria-pressed={isPinned}
+                    aria-label={`${agent.name} — ${agent.role}`}
                     onClick={() => setSelectedId(agent.id)}
                     onMouseEnter={() => setHoveredId(agent.id)}
                     onMouseLeave={() => setHoveredId(null)}
@@ -255,11 +257,10 @@ export function AgentNetworkSection() {
                       left: `${agent.position.x}%`,
                       top: `${agent.position.y}%`,
                     }}
-                    className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-2xl border px-3 py-2.5 text-left backdrop-blur-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                      isFocused
+                    className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-2xl border px-3 py-2.5 text-left backdrop-blur-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${isFocused
                         ? 'z-20 scale-105 border-cyan-300/80 bg-slate-900/95 shadow-[0_0_34px_-6px_rgba(34,211,238,0.75)]'
                         : 'z-10 border-slate-400/20 bg-slate-950/85 hover:border-cyan-400/50 hover:bg-slate-900/90'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div
@@ -341,12 +342,12 @@ export function AgentNetworkSection() {
                     <button
                       key={agent.id}
                       type="button"
+                      aria-pressed={selectedId === agent.id}
                       onClick={() => setSelectedId(agent.id)}
-                      className={`flex items-center justify-between rounded-xl border p-3 text-left transition-colors ${
-                        isActive
+                      className={`flex items-center justify-between rounded-xl border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${isActive
                           ? 'border-cyan-400/60 bg-slate-900/90'
                           : 'border-slate-400/15 bg-slate-950/70'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         <Icon className="h-4 w-4 text-cyan-300" />

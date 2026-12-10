@@ -232,11 +232,10 @@ export function HowItWorksSection() {
               <button
                 type="button"
                 onClick={() => setAutoPlay((prev) => !prev)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2.5 font-mono text-xs font-medium transition-colors ${
-                  autoPlay
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2.5 font-mono text-xs font-medium transition-colors ${autoPlay
                     ? 'border-violet-400/50 bg-violet-500/15 text-violet-200'
                     : 'border-slate-400/20 bg-slate-900/60 text-slate-300 hover:border-cyan-400/40'
-                }`}
+                  }`}
               >
                 {autoPlay ? (
                   <Pause className="h-3.5 w-3.5" />
@@ -295,20 +294,21 @@ export function HowItWorksSection() {
                 <button
                   key={stage.id}
                   type="button"
+                  aria-current={isCurrent ? 'step' : undefined}
+                  aria-label={`Stage ${stage.step}: ${JOURNEY_LABELS[idx]}`}
                   onClick={() => {
                     setAutoPlay(false)
                     setActiveIndex(idx)
                   }}
-                  className="group relative z-10 flex cursor-pointer flex-col items-center text-center focus-visible:outline-none"
+                  className="group relative z-10 flex cursor-pointer flex-col items-center rounded-xl p-1 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isCurrent
+                    className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 ${isCurrent
                         ? 'scale-110 border-cyan-300 bg-cyan-500/20 text-cyan-200 shadow-[0_0_24px_-4px_rgba(34,211,238,0.75)]'
                         : isCompleted
                           ? 'border-blue-400/60 bg-blue-500/20 text-blue-200'
                           : 'border-slate-600/50 bg-slate-900 text-slate-400 group-hover:border-cyan-400/40'
-                    }`}
+                      }`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -316,9 +316,8 @@ export function HowItWorksSection() {
                     {stage.step}
                   </span>
                   <span
-                    className={`mt-0.5 font-display text-xs font-semibold transition-colors ${
-                      isCurrent ? 'text-white' : 'text-slate-300'
-                    }`}
+                    className={`mt-0.5 font-display text-xs font-semibold transition-colors ${isCurrent ? 'text-white' : 'text-slate-300'
+                      }`}
                   >
                     {JOURNEY_LABELS[idx]}
                   </span>
@@ -345,11 +344,10 @@ export function HowItWorksSection() {
                     setActiveIndex(idx)
                   }}
                   aria-pressed={isSelected}
-                  className={`group relative flex w-full cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all duration-200 sm:p-5 ${
-                    isSelected
+                  className={`group relative flex w-full cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all duration-200 sm:p-5 ${isSelected
                       ? 'border-cyan-400/50 bg-slate-900/85 shadow-[0_0_32px_-12px_rgba(34,211,238,0.45)]'
                       : 'border-slate-400/12 bg-slate-950/55 hover:border-slate-400/30 hover:bg-slate-900/55'
-                  }`}
+                    }`}
                 >
                   {isSelected && (
                     <motion.span
@@ -360,11 +358,10 @@ export function HowItWorksSection() {
                   )}
 
                   <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
-                      isSelected
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${isSelected
                         ? 'border-cyan-400/40 bg-cyan-500/15 text-cyan-300'
                         : 'border-slate-400/15 bg-slate-900 text-slate-400 group-hover:text-slate-200'
-                    }`}
+                      }`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
@@ -375,11 +372,10 @@ export function HowItWorksSection() {
                         STAGE {stage.step}
                       </span>
                       <ChevronRight
-                        className={`h-4 w-4 transition-transform ${
-                          isSelected
+                        className={`h-4 w-4 transition-transform ${isSelected
                             ? 'translate-x-0.5 text-cyan-300'
                             : 'text-slate-600 group-hover:text-slate-400'
-                        }`}
+                          }`}
                       />
                     </div>
                     <h3 className="mt-1 font-display text-lg font-semibold text-white">

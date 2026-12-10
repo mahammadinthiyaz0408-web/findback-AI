@@ -107,8 +107,8 @@ export function HeroSection({ onOpenReport }: HeroSectionProps) {
             className="flex flex-wrap items-center gap-3"
           >
             <DemoBadge label="FindBack AI 2.0 · Autonomous Detective" />
-            <span className="font-mono text-xs text-slate-400">
-              Multi-Agent Phase 1 Demo
+            <span className="font-mono text-xs text-slate-300">
+              Node 24 · SQLite + Perceptual Matcher
             </span>
           </motion.div>
 
@@ -162,7 +162,7 @@ export function HeroSection({ onOpenReport }: HeroSectionProps) {
 
             <a
               href="#how-it-works"
-              className="group inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300"
+              className="group inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <span>Inspect Pipeline</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -244,22 +244,22 @@ export function HeroSection({ onOpenReport }: HeroSectionProps) {
                     reducedMotion
                       ? { opacity: 1, y: 0 }
                       : {
-                          opacity: 1,
-                          y: [0, -3, 0],
-                        }
+                        opacity: 1,
+                        y: [0, -3, 0],
+                      }
                   }
                   transition={
                     reducedMotion
                       ? { duration: 0.3 }
                       : {
-                          opacity: { duration: 0.5, delay: 0.3 + idx * 0.1 },
-                          y: {
-                            duration: 4.5 + idx * 0.8,
-                            repeat: Infinity,
-                            ease: 'easeInOut',
-                            delay: idx * 0.35,
-                          },
-                        }
+                        opacity: { duration: 0.5, delay: 0.3 + idx * 0.1 },
+                        y: {
+                          duration: 4.5 + idx * 0.8,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                          delay: idx * 0.35,
+                        },
+                      }
                   }
                 >
                   <GlassCard

@@ -51,6 +51,8 @@ export function MagnifyingGlassCanvas() {
   return (
     <div
       ref={ref}
+      role="img"
+      aria-label="Interactive 3D magnifying glass optical scanner visualization"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="relative h-[340px] w-full cursor-grab active:cursor-grabbing sm:h-[400px] lg:h-[430px]"

@@ -39,12 +39,12 @@ export function Footer({ onOpenReport }: FooterProps) {
 
             <div className="mt-5 rounded-xl border border-cyan-400/20 bg-cyan-500/[0.04] p-3.5">
               <div className="flex items-center gap-2">
-                <DemoBadge label="Hackathon Phase 1 · Simulated Demo" />
+                <DemoBadge label="Node 24 + SQLite · Heuristic AI" />
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                All item listings, match confidence telemetry, agent logs, and
-                ownership verification checks displayed in Phase 1 are simulated
-                frontend demo data with zero external API keys or live user data.
+              <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                Reports, EXIF-stripped image uploads, notifications, and HMAC
+                verification records persist in SQLite. Landing page pipeline
+                previews demonstrate the explainable matching architecture.
               </p>
             </div>
           </div>
@@ -55,24 +55,44 @@ export function Footer({ onOpenReport }: FooterProps) {
               <h3 className="font-mono text-xs font-semibold tracking-[0.14em] text-slate-200 uppercase">
                 Architecture
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
-                  <a href="#how-it-works" className="transition-colors hover:text-cyan-300">
+                  <a
+                    href="#how-it-works"
+                    className="transition-colors hover:text-cyan-300 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
                     How It Works
                   </a>
                 </li>
                 <li>
-                  <a href="#agent-network" className="transition-colors hover:text-cyan-300">
+                  <a
+                    href="#agent-network"
+                    className="transition-colors hover:text-cyan-300 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
                     AI Agent Network
                   </a>
                 </li>
                 <li>
-                  <a href="#features" className="transition-colors hover:text-cyan-300">
+                  <a
+                    href="#registry"
+                    className="transition-colors hover:text-cyan-300 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    Live Registry
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#features"
+                    className="transition-colors hover:text-cyan-300 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
                     Core Capabilities
                   </a>
                 </li>
                 <li>
-                  <a href="#verification" className="transition-colors hover:text-cyan-300">
+                  <a
+                    href="#verification"
+                    className="transition-colors hover:text-cyan-300 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
                     Blind Verification
                   </a>
                 </li>
@@ -81,29 +101,32 @@ export function Footer({ onOpenReport }: FooterProps) {
 
             <div>
               <h3 className="font-mono text-xs font-semibold tracking-[0.14em] text-slate-200 uppercase">
-                Try Demo Flow
+                Live Actions
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
                 <li>
                   <button
                     type="button"
                     onClick={() => onOpenReport('lost')}
-                    className="cursor-pointer text-left transition-colors hover:text-cyan-300"
+                    className="cursor-pointer rounded text-left transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
-                    Report Lost Item (Demo)
+                    Report Lost Item
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => onOpenReport('found')}
-                    className="cursor-pointer text-left transition-colors hover:text-violet-300"
+                    className="cursor-pointer rounded text-left transition-colors hover:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
-                    Report Found Item (Demo)
+                    Report Found Item
                   </button>
                 </li>
                 <li>
-                  <a href="#verification" className="transition-colors hover:text-cyan-300">
+                  <a
+                    href="#verification"
+                    className="transition-colors hover:text-cyan-300 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
                     Test Challenge Lock
                   </a>
                 </li>
@@ -114,26 +137,26 @@ export function Footer({ onOpenReport }: FooterProps) {
               <h3 className="font-mono text-xs font-semibold tracking-[0.14em] text-slate-200 uppercase">
                 Trust &amp; Accessibility
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-                <li className="flex items-center gap-2 text-slate-300">
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+                <li className="flex items-center gap-2 text-slate-200">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-cyan-400" />
                   <span>Zero-Leak Redaction</span>
                 </li>
+                <li>EXIF Metadata Stripping</li>
                 <li>Reduced-Motion Aware</li>
                 <li>WebGL + SVG Fallback</li>
-                <li>Client-Only Phase 1</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-400/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-400/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} FindBack AI 2.0 Hackathon Prototype. Built with
-            React, TypeScript, Tailwind CSS, Three.js, GSAP &amp; Framer Motion.
+            © {new Date().getFullYear()} FindBack AI 2.0 Hackathon Platform. Built with
+            React, TypeScript, Tailwind CSS, Three.js, Express &amp; SQLite.
           </p>
-          <p className="font-mono text-[11px] text-slate-500">
-            STATUS: PHASE_1_FRONTEND_DEMO
+          <p className="font-mono text-[11px] text-slate-400">
+            STATUS: LIVE_SQLITE_DETECTIVE · NODE_24
           </p>
         </div>
       </div>

@@ -103,12 +103,12 @@ export function VerificationSection() {
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={idx === caseIndex}
                 onClick={() => handleSelectCase(idx)}
-                className={`cursor-pointer rounded-xl border px-3.5 py-2 font-mono text-xs transition-colors ${
-                  idx === caseIndex
+                className={`cursor-pointer rounded-xl border px-3.5 py-2 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${idx === caseIndex
                     ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-200'
                     : 'border-slate-400/20 bg-slate-900/60 text-slate-400 hover:border-slate-400/40 hover:text-slate-200'
-                }`}
+                  }`}
               >
                 Demo Case {idx + 1}: {item.category}
               </button>
@@ -242,8 +242,9 @@ export function VerificationSection() {
                     <button
                       key={opt.id}
                       type="button"
+                      aria-pressed={isChosen}
                       onClick={() => setSelectedOptionId(opt.id)}
-                      className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 text-left transition-all duration-200 ${stateClasses}`}
+                      className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${stateClasses}`}
                     >
                       <span className="text-sm text-slate-100 sm:text-base">
                         {opt.label}
@@ -261,51 +262,52 @@ export function VerificationSection() {
             </div>
 
             {/* Simulated Challenge Outcome Banner */}
-            <AnimatePresence mode="wait">
-              {selectedOption ? (
-                <motion.div
-                  key={selectedOption.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0 }}
-                  className={`mt-6 rounded-xl border p-4 ${
-                    selectedOption.isCorrect
-                      ? 'border-cyan-400/40 bg-cyan-500/10'
-                      : 'border-rose-400/35 bg-rose-500/10'
-                  }`}
-                >
-                  <p
-                    className={`font-mono text-xs font-semibold ${
-                      selectedOption.isCorrect ? 'text-cyan-200' : 'text-rose-200'
-                    }`}
+            <div aria-live="polite">
+              <AnimatePresence mode="wait">
+                {selectedOption ? (
+                  <motion.div
+                    key={selectedOption.id}
+                    role={selectedOption.isCorrect ? 'status' : 'alert'}
+                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reducedMotion ? undefined : { opacity: 0 }}
+                    className={`mt-6 rounded-xl border p-4 ${selectedOption.isCorrect
+                        ? 'border-cyan-400/40 bg-cyan-500/10'
+                        : 'border-rose-400/35 bg-rose-500/10'
+                      }`}
                   >
-                    {selectedOption.feedback}
-                  </p>
+                    <p
+                      className={`font-mono text-xs font-semibold ${selectedOption.isCorrect ? 'text-cyan-200' : 'text-rose-200'
+                        }`}
+                    >
+                      {selectedOption.feedback}
+                    </p>
 
-                  {selectedOption.isCorrect && (
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-cyan-400/20 pt-3">
-                      <div className="flex items-center gap-2 text-xs text-slate-200">
-                        <QrCode className="h-4 w-4 text-cyan-300" />
-                        <span>{currentCase.handoffWindow}</span>
+                    {selectedOption.isCorrect && (
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-cyan-400/20 pt-3">
+                        <div className="flex items-center gap-2 text-xs text-slate-200">
+                          <QrCode className="h-4 w-4 text-cyan-300" />
+                          <span>{currentCase.handoffWindow}</span>
+                        </div>
+                        <span className="rounded-md bg-cyan-400/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-200">
+                          SIMULATED PASS
+                        </span>
                       </div>
-                      <span className="rounded-md bg-cyan-400/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-200">
-                        SIMULATED PASS
-                      </span>
-                    </div>
-                  )}
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="prompt-hint"
-                  initial={false}
-                  animate={{ opacity: 1 }}
-                  className="mt-6 rounded-xl border border-slate-400/12 bg-slate-950/60 p-4 font-mono text-xs text-slate-400"
-                >
-                  Select an option above to simulate Verification Judge
-                  approval or claim rejection.
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    )}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="prompt-hint"
+                    initial={false}
+                    animate={{ opacity: 1 }}
+                    className="mt-6 rounded-xl border border-slate-400/12 bg-slate-950/60 p-4 font-mono text-xs text-slate-300"
+                  >
+                    Select an option above to simulate Verification Judge
+                    approval or claim rejection.
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </GlassCard>
         </div>
       </div>

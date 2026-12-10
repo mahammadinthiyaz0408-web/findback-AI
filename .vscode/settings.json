@@ -4,14 +4,17 @@
   "css.lint.unknownAtRules": "ignore",
   "tailwindCSS.files.exclude": [
     "**/dist/**",
-    "**/node_modules/**"
+    "**/node_modules/**",
+    "**/coverage/**"
   ],
   "search.exclude": {
     "**/dist/**": true,
-    "**/node_modules/**": true
+    "**/node_modules/**": true,
+    "**/coverage/**": true
   },
   "files.watcherExclude": {
     "**/dist/**": true,
-    "**/node_modules/**": true
+    "**/node_modules/**": true,
+    "**/coverage/**": true
   }
 }

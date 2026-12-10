@@ -4,6 +4,7 @@ node_modules/
 # Production build & caches
 dist/
 dist-ssr/
+coverage/
 *.tsbuildinfo
 
 # Environment files & local secrets

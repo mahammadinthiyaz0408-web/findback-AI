@@ -87,9 +87,9 @@ export function FeatureShowcaseSection() {
               forensic precision.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-400/15 bg-slate-900/60 px-3.5 py-1.5 font-mono text-xs text-slate-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-400/15 bg-slate-900/60 px-3.5 py-1.5 font-mono text-xs text-slate-200">
             <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-            <span>Phase 1 Architecture Showcase</span>
+            <span>Production Pipeline + Explainable Matching</span>
           </div>
         </div>
 
@@ -171,8 +171,8 @@ export function FeatureShowcaseSection() {
                     <span className="font-mono text-xs text-cyan-300">
                       {feature.metric}
                     </span>
-                    <span className="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
-                      Demo Spec
+                    <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                      Architecture Spec
                     </span>
                   </div>
                 </GlassCard>
